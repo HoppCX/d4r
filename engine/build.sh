@@ -16,7 +16,7 @@ fi
 # vkhip_net.cpp (vkhip/vkhip_net.h) for d4r-m's and d4r-rr's `vkhip` argument: the HIP code objects as pipelines in the
 # engine's command buffer. vkhip.cpp itself is in the library (the engine's RR stages use it).
 VKHIP=(-DD4R_ENGINE_VKHIP -std=c++20 -I"$ROOT/build/vkhip" "$ROOT/engine/vkhip/vkhip_net.cpp")
-"$CXX" -std=c++20 -O3 -Wall -Wextra -Wno-missing-field-initializers -fPIC -shared     -I"$ROOT/build/vkhip" "$ROOT/engine/vkhip/vkhip.cpp"     "$ROOT/engine/runtime.cpp" "$ROOT/engine/k_frame.cpp" "$ROOT/engine/game.cpp" "$ROOT/engine/game_m.cpp" "$ROOT/engine/game_rr.cpp" "$ROOT/engine/game_e.cpp" -lvulkan -o "$OUT/libd4r_engine.so"
+"$CXX" -std=c++20 -O3 -Wall -Wextra -Wno-missing-field-initializers -fPIC -shared     -I"$ROOT/build/vkhip" "$ROOT/engine/vkhip/vkhip.cpp"     "$ROOT/engine/runtime.cpp" "$ROOT/engine/k_frame.cpp" "$ROOT/engine/game.cpp" "$ROOT/engine/game_m.cpp" "$ROOT/engine/game_rr.cpp" "$ROOT/engine/game_e.cpp" "$ROOT/engine/capi.cpp" -lvulkan -o "$OUT/libd4r_engine.so"
 "$CXX" -std=c++17 -O3 -Wall -Wextra -Wno-missing-field-initializers \
     "$ROOT/engine/replay.cpp" "${HIP[@]}" -L"$OUT" -ld4r_engine -lvulkan '-Wl,-rpath,$ORIGIN' -o "$OUT/d4r-k"
 "$CXX" -std=c++17 -O3 -Wall -Wextra -Wno-missing-field-initializers \
